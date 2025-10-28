@@ -6,8 +6,6 @@
     <title>Joshua Isaiah Legunas | Designer & Developer</title>
     <!-- Load Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Load Lucide Icons -->
-    <script src="https://unpkg.com/lucide@latest"></script>
     <!-- Configure Tailwind for Inter font and custom colors -->
     <script>
         tailwind.config = {
@@ -26,6 +24,8 @@
             }
         }
     </script>
+    <!-- Load Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
     <style>
         /* Custom styles for smooth scrolling and a focused look */
         html {
@@ -46,6 +46,17 @@
             width: 100%;
             height: 200px; /* Consistent height for all images */
             object-fit: cover;
+        }
+
+        /* --- New: CSS for Fade-In Animation --- */
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(24px); /* Equivalent to translate-y-6 */
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        .fade-in-up.is-visible {
+            opacity: 1;
+            transform: translateY(0);
         }
     </style>
 </head>
@@ -70,9 +81,9 @@
     </header>
 
     <main>
-        <!-- 1. Hero Section -->
-        <section id="hero" class="relative bg-white pt-24 pb-16 md:pt-32 md:pb-24 overflow-hidden">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-2 gap-12 items-center">
+        <!-- 1. Hero Section (No fade-in needed as it's visible on load) -->
+        <section id="hero" class="relative bg-white pt-24 pb-32 md:pt-32 md:pb-48 overflow-hidden">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-2 gap-12 items-center z-10 relative">
                 <div class="order-2 md:order-1">
                     <h1 class="text-5xl md:text-6xl font-extrabold leading-tight mb-4">
                         Joshua Isaiah <br class="hidden sm:inline" />Legunas
@@ -95,11 +106,12 @@
                 </div>
             </div>
             <!-- Abstract shape for visual interest -->
-            <div class="absolute bottom-0 left-0 w-full h-1/4 bg-light-gray -skew-y-12 origin-top-left"></div>
+            <!-- Adjusted position to bottom-0 to prevent overlap, and increased padding above to compensate -->
+            <div class="absolute bottom-0 left-0 w-full h-1/3 bg-light-gray -skew-y-12 origin-top-left z-0"></div>
         </section>
 
         <!-- 2. About Section -->
-        <section id="about" class="section-padding bg-light-gray">
+        <section id="about" class="section-padding bg-light-gray fade-in-up">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <h3 class="text-4xl font-bold mb-12 text-center text-primary-dark">About Me</h3>
 
@@ -129,7 +141,7 @@
         </section>
 
         <!-- 3. Skills Section -->
-        <section id="skills" class="section-padding bg-off-white">
+        <section id="skills" class="section-padding bg-off-white fade-in-up">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <h3 class="text-4xl font-bold mb-12 text-center text-primary-dark">My Core Competencies</h3>
 
@@ -179,7 +191,7 @@
         </section>
 
         <!-- 4. Portfolio Showcase (Images Inserted) -->
-        <section id="portfolio" class="section-padding bg-light-gray">
+        <section id="portfolio" class="section-padding bg-light-gray fade-in-up">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <h3 class="text-4xl font-bold mb-12 text-center text-primary-dark">Selected Work</h3>
                 <p class="text-lg text-gray-600 text-center mb-16 max-w-3xl mx-auto">
@@ -190,7 +202,7 @@
                     
                     <!-- Project 1: Graphic Design (Church/Ministry) - IMAGE INSERTED -->
                     <div class="bg-white rounded-xl overflow-hidden card-shadow">
-                        <img src="church.jpg" alt="Church Ministry Social Media Graphic" class="project-image object-cover">
+                        <img src="church.png" alt="Church Ministry Social Media Graphic" class="project-image object-cover">
                         <div class="p-6">
                             <h4 class="text-xl font-semibold mb-2">Church Ministry Graphics</h4>
                             <p class="text-sm text-accent-teal mb-3">Branding & Social Media</p>
@@ -200,7 +212,7 @@
 
                     <!-- Project 2: Web Design (Fuzzy Flower Finds) - IMAGE INSERTED -->
                     <div class="bg-white rounded-xl overflow-hidden card-shadow">
-                        <img src="flower.jpg" alt="Fuzzy Flower Finds E-Commerce Web Layout" class="project-image object-cover">
+                        <img src="flower.png" alt="Fuzzy Flower Finds E-Commerce Web Layout" class="project-image object-cover">
                         <div class="p-6">
                             <h4 class="text-xl font-semibold mb-2">Fuzzy Flower Finds E-Shop</h4>
                             <p class="text-sm text-accent-teal mb-3">E-Commerce & Branding</p>
@@ -211,7 +223,7 @@
                     <!-- Project 3: Web Design (Veggiepod / Kapeehan) - COMBINED IMAGES -->
                     <div class="bg-white rounded-xl overflow-hidden card-shadow">
                         <!-- Use the Kapeehan image as the main visual for this card -->
-                        <img src="kapeehan.jpg" alt="Boodle at Kapeehan Food Service Website" class="project-image object-cover">
+                        <img src="kapeehan.png" alt="Boodle at Kapeehan Food Service Website" class="project-image object-cover">
                         <div class="p-6">
                             <h4 class="text-xl font-semibold mb-2">Food Service & Business Sites</h4>
                             <p class="text-sm text-accent-teal mb-3">Responsive Web Solutions</p>
@@ -232,7 +244,7 @@
         </section>
 
         <!-- 5. Contact Section -->
-        <section id="contact" class="section-padding bg-off-white">
+        <section id="contact" class="section-padding bg-off-white fade-in-up">
             <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
                 <h3 class="text-4xl font-bold mb-6 text-center text-primary-dark">Ready to Work with Me?</h3>
                 <p class="text-lg text-gray-600 text-center mb-12 max-w-2xl mx-auto">
@@ -301,10 +313,35 @@
         </div>
     </footer>
 
-    <!-- JavaScript for Icon Initialization -->
+    <!-- JavaScript for Icon Initialization and Section Animations -->
     <script>
         // Initialize Lucide Icons
         lucide.createIcons();
+
+        // New: Intersection Observer for Scroll Animations
+        document.addEventListener("DOMContentLoaded", () => {
+            const sections = document.querySelectorAll('.fade-in-up');
+
+            const observerOptions = {
+                root: null, // viewport
+                rootMargin: '0px',
+                threshold: 0.2 // Trigger when 20% of the item is visible
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        // Stop observing once it's visible to optimize performance
+                        observer.unobserve(entry.target); 
+                    }
+                });
+            }, observerOptions);
+
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+        });
     </script>
 </body>
 </html>
